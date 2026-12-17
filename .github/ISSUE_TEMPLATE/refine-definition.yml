@@ -1,0 +1,80 @@
+name: Refine a definition
+description: Suggest a new wording, an example, a source, or a comment on an existing term.
+title: "[Refine] "
+labels: ["refine-definition", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping to improve the glossary. Please tell us how your discipline understands the term and why. Proposals are reviewed by maintainers from at least two disciplines, as described on the contribution page.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: Which term would you like to refine? Please use the name shown on the glossary page, for example "Upgrade".
+    validations:
+      required: true
+  - type: checkboxes
+    id: kind
+    attributes:
+      label: What kind of change do you propose?
+      options:
+        - label: A different wording of the definition
+        - label: An additional or better example
+        - label: An additional or better source
+        - label: A comment from the perspective of my discipline
+        - label: A note that the term should be split, merged, or removed
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed definition or change
+      description: Please write the new wording in full sentences. If you only propose an example or a source, you can leave the definition as it is.
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Rationale
+      description: Why is the current definition unclear, too narrow, or too broad? Which misunderstanding does your change prevent?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example
+      description: An example from practice that illustrates your proposal.
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Standards, glossaries, or publications that support your proposal, for example ISO/IEC/IEEE 24765 or a VDI guideline.
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Your discipline
+      description: This helps us to keep the origin of each definition transparent.
+      options:
+        - Software engineering or computer science
+        - Mechanical engineering
+        - Electrical or electronic engineering
+        - Mechatronics or systems engineering
+        - Industrial engineering
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: setting
+    attributes:
+      label: Your setting
+      options:
+        - Academia
+        - Industry
+        - Both
+        - Prefer not to say
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I agree that my contribution is published under the license of this glossary (CC BY 4.0).
+          required: true

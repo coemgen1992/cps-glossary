@@ -1,0 +1,30 @@
+---
+layout: null
+permalink: /glossary.json
+sitemap: false
+---
+{%- assign sorted = site.terms | sort: "order" -%}
+{
+  "title": {{ site.title | jsonify }},
+  "version": {{ site.glossary_version | jsonify }},
+  "released": {{ site.glossary_released | jsonify }},
+  "url": {{ '/' | absolute_url | jsonify }},
+  "terms": [
+{%- for t in sorted %}
+    {
+      "id": {{ t.url | absolute_url | jsonify }},
+      "term": {{ t.term | jsonify }},
+      "abbreviation": {{ t.abbreviation | jsonify }},
+      "dimension": {{ t.dimension | jsonify }},
+      "status": {{ t.status | jsonify }},
+      "definition": {{ t.definition | jsonify }},
+      "examples": {{ t.examples | jsonify }},
+      "origin": {{ t.origin | jsonify }},
+      "sources": {{ t.sources | jsonify }},
+      "related": {{ t.related | jsonify }},
+      "standards": {{ t.standards | jsonify }},
+      "survey": {{ t.survey | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+{%- endfor %}
+  ]
+}

@@ -1,0 +1,57 @@
+# Top navigation bar
+main:
+  - title: "Glossary"
+    url: /glossary/
+  - title: "About"
+    url: /about/
+  - title: "Contribute"
+    url: /contribute/
+  - title: "Cite"
+    url: /cite/
+
+# Sidebar on every term page and on the glossary page
+terms:
+  - title: "Foundational concepts"
+    children:
+      - title: "Cyber-Physical System (CPS)"
+        url: /terms/cyber-physical-system/
+      - title: "Consistency"
+        url: /terms/consistency/
+      - title: "Change"
+        url: /terms/change/
+  - title: "Engineering activities"
+    children:
+      - title: "Analysis"
+        url: /terms/analysis/
+      - title: "Synthesis"
+        url: /terms/synthesis/
+      - title: "Verification"
+        url: /terms/verification/
+      - title: "Validation"
+        url: /terms/validation/
+  - title: "Operating environment"
+    children:
+      - title: "Context"
+        url: /terms/context/
+      - title: "Operational Design Domain (ODD)"
+        url: /terms/operational-design-domain/
+      - title: "Scenario"
+        url: /terms/scenario/
+  - title: "System evolution"
+    children:
+      - title: "System generation"
+        url: /terms/system-generation/
+      - title: "Version"
+        url: /terms/version/
+      - title: "Variant"
+        url: /terms/variant/
+      - title: "Release"
+        url: /terms/release/
+      - title: "Update"
+        url: /terms/update/
+      - title: "Upgrade"
+        url: /terms/upgrade/
+  - title: "Engineering artifacts"
+    children:
+      - title: "Test case"
+        url: /terms/test-case/

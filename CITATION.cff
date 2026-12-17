@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this glossary, please cite the article below and state the glossary version."
+title: "CPS Engineering Glossary"
+version: "1.0.0"
+date-released: "2026-12-15"
+license: CC-BY-4.0
+repository-code: "https://github.com/OWNER/cps-glossary" # TODO
+url: "https://OWNER.github.io/cps-glossary/" # TODO
+authors:
+  - family-names: Feichtinger
+    given-names: Kevin
+  - family-names: Voelk
+    given-names: Thomas A.
+  - family-names: Lüntzel
+    given-names: Vitus A.
+  - family-names: Gesmann
+    given-names: Lars
+  - family-names: Urbano
+    given-names: Francesco
+  - family-names: Beck
+    given-names: Maximilian
+  - family-names: Sax
+    given-names: Eric
+  - family-names: Düser
+    given-names: Tobias
+  - family-names: Albers
+    given-names: Albert
+  - family-names: Reussner
+    given-names: Ralf
+preferred-citation:
+  type: article
+  title: "Harmonizing Development Terminology in Cyber-Physical Systems Engineering"
+  journal: "IEEE Access" # TODO: add volume, pages and DOI once the article is published
+  authors:
+    - family-names: Feichtinger
+      given-names: Kevin
+    - family-names: Voelk
+      given-names: Thomas A.
+    - family-names: Lüntzel
+      given-names: Vitus A.
+    - family-names: Gesmann
+      given-names: Lars
+    - family-names: Urbano
+      given-names: Francesco
+    - family-names: Beck
+      given-names: Maximilian
+    - family-names: Sax
+      given-names: Eric
+    - family-names: Düser
+      given-names: Tobias
+    - family-names: Albers
+      given-names: Albert
+    - family-names: Reussner
+      given-names: Ralf

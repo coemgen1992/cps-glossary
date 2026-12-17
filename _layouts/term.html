@@ -1,0 +1,106 @@
+---
+layout: single
+---
+{%- assign issue_base = "https://github.com/" | append: site.repository | append: "/issues" -%}
+{%- assign term_q = page.term | url_encode -%}
+
+<p class="term-meta">
+  <span class="term-badge term-badge--dimension">{{ page.dimension }}</span>
+  <span class="term-badge term-badge--{{ page.status }}">
+    {%- case page.status -%}
+      {%- when "foundational" -%}Foundational, defined by the CRC
+      {%- when "contested" -%}Contested, open for discussion
+      {%- when "proposed" -%}Proposed, not yet validated
+      {%- else -%}Validated
+    {%- endcase -%}
+  </span>
+  <span class="term-badge term-badge--version">Glossary v{{ site.glossary_version }}</span>
+</p>
+
+<div class="term-definition">
+  <p>{{ page.definition }}</p>
+</div>
+
+<h2 id="examples">Examples</h2>
+{% if page.examples and page.examples.size > 0 %}
+<ul>
+  {% for ex in page.examples %}<li>{{ ex }}</li>{% endfor %}
+</ul>
+{% else %}
+<p>No examples have been collected for this term yet. You are welcome to
+<a href="{{ issue_base }}/new?template=refine-definition.yml&amp;term={{ term_q }}&amp;title={{ '[Refine] ' | append: page.term | url_encode }}">propose an example</a>.</p>
+{% endif %}
+
+<h2 id="origin">Origin of the definition</h2>
+<p>{{ page.origin }}</p>
+{% if page.sources and page.sources.size > 0 %}
+<ul class="term-sources">
+  {% for s in page.sources %}
+  <li>{% if s.url %}<a href="{{ s.url }}">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+{% if page.standards and page.standards.size > 0 %}
+<h2 id="standards">Relation to standards and glossaries</h2>
+<p>The table shows whether this definition adopts the wording of a source, adapts or extends it, or whether the source defines the term with a different scope or only a related concept.</p>
+<table class="standards-table">
+  <thead><tr><th>Source</th><th>Relation</th><th>Difference</th></tr></thead>
+  <tbody>
+  {% for s in page.standards %}
+    <tr>
+      <td><abbr title="{{ s.source }}">{{ s.short }}</abbr></td>
+      <td class="rel rel--{{ s.relation | slugify }}"><span class="dot dot--{{ s.relation | slugify }}"></span>{% if s.relation == "different scope" %}different scope{% else %}{{ s.relation }}{% endif %}</td>
+      <td>{{ s.note }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+{% if page.related and page.related.size > 0 %}
+<h2 id="related">Related terms</h2>
+<ul>
+  {% for r in page.related %}
+  <li><a href="{{ '/terms/' | append: r.slug | append: '/' | relative_url }}">{{ r.title }}</a>. {{ r.relation }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+
+<h2 id="validation">Validation survey</h2>
+{% if page.survey %}
+<p>
+  {{ page.survey.agreement }}% of the {{ page.survey.n }} researchers who rated this definition agreed or strongly agreed with it.
+  The mean rating is {{ page.survey.mean }} on a scale from 1 (strongly disagree) to 5 (strongly agree).
+  Respondents from computing gave a mean of {{ page.survey.mean_computing }}, and respondents from mechanical and electrical engineering gave a mean of {{ page.survey.mean_engineering }}.
+</p>
+{%- assign total = 0 -%}
+{%- for a in page.survey.answers -%}{%- assign total = total | plus: a.count -%}{%- endfor %}
+<div class="likert" role="img" aria-label="Distribution of the {{ total }} answers">
+  {% for a in page.survey.answers %}{% if a.count > 0 %}<span class="likert__seg likert__seg--{{ a.css }}" style="flex-grow: {{ a.count }}" title="{{ a.label }}, {{ a.count }}">{{ a.count }}</span>{% endif %}{% endfor %}
+</div>
+<ul class="likert-legend">
+  {% for a in page.survey.answers %}<li><span class="likert-key likert__seg--{{ a.css }}"></span>{{ a.label }} ({{ a.count }})</li>{% endfor %}
+</ul>
+<p class="small">The validation survey was answered by 19 researchers of the CRC 1608 Convide. The mean and the agreement exclude the answer "prefer not to answer". See the <a href="{{ '/about/' | relative_url }}">about page</a> for the method.</p>
+{% else %}
+<p>This term is a foundational concept that the CRC 1608 Convide had already agreed upon. It was therefore not part of the validation survey.</p>
+{% endif %}
+
+{% if page.discussion and page.discussion.size > 0 %}
+<h2 id="discussion">Open points from the discussion</h2>
+<ul>
+  {% for d in page.discussion %}<li>{{ d }}</li>{% endfor %}
+</ul>
+{% endif %}
+
+{{ content }}
+
+<h2 id="contribute">Discuss this term</h2>
+<p>This definition is a proposal that remains open to negotiation. It works well within the CRC 1608 Convide, and we want to find out whether it also works in other settings.</p>
+<p>Do you understand this term differently in your discipline, or do you know a better source or example?
+Please open an issue so that the community can discuss your proposal.</p>
+<p>
+  <a class="btn btn--primary" href="{{ issue_base }}/new?template=refine-definition.yml&amp;term={{ term_q }}&amp;title={{ '[Refine] ' | append: page.term | url_encode }}">Refine this definition</a>
+  <a class="btn btn--inverse" href="{{ issue_base }}?q=is%3Aissue+{{ term_q }}">See existing discussions</a>
+</p>

@@ -1,0 +1,90 @@
+name: Propose a new term
+description: Suggest a development term that is understood differently across the disciplines of CPS engineering.
+title: "[New term] "
+labels: ["new-term", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for proposing a new term. The glossary collects terms whose meaning differs between the disciplines involved in cyber-physical systems engineering. Please describe how the term is used in different disciplines, if you know it. Proposals are reviewed by maintainers from at least two disciplines.
+  - type: input
+    id: term
+    attributes:
+      label: Term
+      description: The term in its singular form, for example "digital twin". Please add a common abbreviation in parentheses, if there is one.
+    validations:
+      required: true
+  - type: dropdown
+    id: dimension
+    attributes:
+      label: Dimension
+      description: Where does the term fit best? Choose "Other" if none of the existing dimensions fits.
+      options:
+        - Engineering activities
+        - Operating environment
+        - System evolution
+        - Engineering artifacts
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: definition
+    attributes:
+      label: Proposed definition
+      description: Please write the definition in full sentences. A good definition names the term, states its next more general concept, and delimits the term from related terms.
+    validations:
+      required: true
+  - type: textarea
+    id: examples
+    attributes:
+      label: Examples
+      description: One or more examples from practice that illustrate the term.
+    validations:
+      required: true
+  - type: textarea
+    id: ambiguity
+    attributes:
+      label: Why does the term need a shared definition?
+      description: How do different disciplines or application domains understand the term? Which misunderstandings have you observed?
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Standards, glossaries, or publications that define the term. Please state whether your definition adopts, adapts, or deviates from them.
+  - type: textarea
+    id: related
+    attributes:
+      label: Related terms
+      description: Existing glossary terms that the proposed definition refers to, and how it refers to them.
+  - type: dropdown
+    id: discipline
+    attributes:
+      label: Your discipline
+      description: This helps us to keep the origin of each definition transparent.
+      options:
+        - Software engineering or computer science
+        - Mechanical engineering
+        - Electrical or electronic engineering
+        - Mechatronics or systems engineering
+        - Industrial engineering
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: setting
+    attributes:
+      label: Your setting
+      options:
+        - Academia
+        - Industry
+        - Both
+        - Prefer not to say
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Contribution terms
+      options:
+        - label: I agree that my contribution is published under the license of this glossary (CC BY 4.0).
+          required: true

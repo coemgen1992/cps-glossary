@@ -1,0 +1,102 @@
+# Site settings for the CPS Engineering Glossary.
+# Replace every value marked with TODO before you publish the site.
+
+remote_theme: "mmistakes/minimal-mistakes@4.28.1"
+minimal_mistakes_skin: "default" # Other skins are "air", "aqua", "contrast", "dark", "dirt", "neon", "mint", "plum" and "sunrise".
+
+locale: "en-US"
+title: "CPS Engineering Glossary"
+title_separator: "|"
+subtitle: "Harmonized development terminology for cyber-physical systems"
+name: "CRC 1608 Convide"
+description: >-
+  An open glossary with a harmonized terminology for the development of cyber-physical systems.
+  It contains 17 terms that researchers from mechanical engineering, electrical engineering,
+  and computer science consolidated and validated in the DFG CRC 1608 Convide.
+  Everyone is invited to propose new terms and to refine the existing definitions.
+
+# TODO: Set url to https://<github-user-or-org>.github.io and baseurl to /<repository-name>.
+# If you use a custom domain or a <user>.github.io repository, leave baseurl empty.
+url: "https://OWNER.github.io"
+baseurl: "/cps-glossary"
+
+# TODO: Set this to <github-user-or-org>/<repository-name>. The issue links use it.
+repository: "OWNER/cps-glossary"
+
+# Version of the glossary content. Increase it with every release (see CONTRIBUTING.md).
+glossary_version: "1.0.0"
+glossary_released: "2026-12-15"
+
+search: true
+search_full_content: true
+breadcrumbs: true
+
+# Paper that introduces the glossary. TODO: add the DOI once the article is published.
+paper:
+  title: "Harmonizing Development Terminology in Cyber-Physical Systems Engineering"
+  venue: "Manuscript submitted to IEEE Access"
+  doi: ""
+
+footer:
+  links:
+    - label: "GitHub"
+      icon: "fab fa-fw fa-github"
+      url: "https://github.com/OWNER/cps-glossary" # TODO
+    - label: "CRC 1608 Convide"
+      icon: "fas fa-fw fa-link"
+      url: "https://www.sfb1608.kit.edu/"
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: 2..3
+
+include:
+  - _pages
+exclude:
+  - README.md
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - CITATION.cff
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+
+plugins:
+  - jekyll-include-cache
+  - jekyll-remote-theme
+  - jekyll-sitemap
+  - jekyll-feed
+whitelist:
+  - jekyll-include-cache
+  - jekyll-remote-theme
+  - jekyll-sitemap
+  - jekyll-feed
+
+collections:
+  terms:
+    output: true
+    permalink: /terms/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: single
+      author_profile: false
+  - scope:
+      path: ""
+      type: terms
+    values:
+      layout: term
+      author_profile: false
+      share: false
+      read_time: false
+      toc: false
+      sidebar:
+        nav: "terms"
