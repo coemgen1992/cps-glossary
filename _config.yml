@@ -15,13 +15,11 @@ description: >-
   and computer science consolidated and validated in the DFG CRC 1608 Convide.
   Everyone is invited to propose new terms and to refine the existing definitions.
 
-# TODO: Set url to https://<github-user-or-org>.github.io and baseurl to /<repository-name>.
 # If you use a custom domain or a <user>.github.io repository, leave baseurl empty.
-url: "https://OWNER.github.io"
+url: "https://www.kevin-feichtinger.at"
 baseurl: "/cps-glossary"
 
-# TODO: Set this to <github-user-or-org>/<repository-name>. The issue links use it.
-repository: "OWNER/cps-glossary"
+repository: "coemgen1992/cps-glossary"
 
 # Version of the glossary content. Increase it with every release (see CONTRIBUTING.md).
 glossary_version: "1.0.0"
@@ -41,7 +39,7 @@ footer:
   links:
     - label: "GitHub"
       icon: "fab fa-fw fa-github"
-      url: "https://github.com/OWNER/cps-glossary" # TODO
+      url: "https://www.kevin-feichtinger.at/cps-glossary" # TODO
     - label: "CRC 1608 Convide"
       icon: "fas fa-fw fa-link"
       url: "https://www.sfb1608.kit.edu/"
