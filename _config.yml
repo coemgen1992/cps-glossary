@@ -27,6 +27,10 @@ repository: "coemgen1992/cps-glossary"
 glossary_version: "1.0.0"
 glossary_released: "2026-12-15"
 
+# No RSS feed, because the glossary has no blog posts.
+atom_feed:
+  hide: true
+
 search: true
 search_full_content: true
 breadcrumbs: true
@@ -70,12 +74,10 @@ plugins:
   - jekyll-include-cache
   - jekyll-remote-theme
   - jekyll-sitemap
-  - jekyll-feed
 whitelist:
   - jekyll-include-cache
   - jekyll-remote-theme
   - jekyll-sitemap
-  - jekyll-feed
 
 collections:
   terms:
