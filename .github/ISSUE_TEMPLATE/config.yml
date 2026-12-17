@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: How to contribute
-    url: https://OWNER.github.io/cps-glossary/contribute/
+    url: https://www.kevin-feichtinger.at/cps-glossary/contribute/
     about: Read how proposals are reviewed and released before you open an issue.

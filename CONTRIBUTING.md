@@ -1,7 +1,7 @@
 # Contributing to the CPS Engineering Glossary
 
 Thank you for helping to build a shared terminology for cyber-physical systems engineering.
-The website explains the process for contributors on its [contribution page](https://OWNER.github.io/cps-glossary/contribute/).
+The website explains the process for contributors on its [contribution page](https://www.kevin-feichtinger.at/cps-glossary/contribute/).
 This file summarizes it and describes how maintainers turn an accepted proposal into a change of the glossary.
 
 The definitions in this glossary are a proposal and not a fixed standard. They remain open to negotiation, and we want the community to discuss, challenge, and refine them. Within the CRC 1608 Convide, the definitions already work well in daily collaboration across disciplines.

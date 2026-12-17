@@ -4,8 +4,8 @@ title: "CPS Engineering Glossary"
 version: "1.0.0"
 date-released: "2026-12-15"
 license: CC-BY-4.0
-repository-code: "https://github.com/OWNER/cps-glossary" # TODO
-url: "https://OWNER.github.io/cps-glossary/" # TODO
+repository-code: "https://github.com/coemgen1992/cps-glossary"
+url: "https://www.kevin-feichtinger.at/cps-glossary/"
 authors:
   - family-names: Feichtinger
     given-names: Kevin

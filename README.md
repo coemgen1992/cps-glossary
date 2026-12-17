@@ -14,22 +14,16 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the process.
 
 ## Publish the site
 
-You need a GitHub account and git on your computer.
-The steps below assume that the repository is called `cps-glossary`.
-You can choose any other name, but then you have to use it everywhere below.
+The site lives in the repository <https://github.com/coemgen1992/cps-glossary> and is published at <https://www.kevin-feichtinger.at/cps-glossary/>.
+It is a project site of the user site `coemgen1992.github.io`, which uses the custom domain `www.kevin-feichtinger.at`.
+GitHub therefore serves it below the repository name, which is why `baseurl` in `_config.yml` is `/cps-glossary`.
+Do not add a `CNAME` file to this repository, because the custom domain is inherited from the user site.
 
-### 1. Set your repository name in the configuration
+### 1. Configuration
 
-Before the first push, replace the placeholder `OWNER` with your GitHub user name or organization in four files.
-
-- In `_config.yml`, set `url` to `https://OWNER.github.io`, `baseurl` to `/cps-glossary`, `repository` to `OWNER/cps-glossary`, and the GitHub link in the footer.
-- In `.github/ISSUE_TEMPLATE/config.yml`, set the link to the contribution page.
-- In `CITATION.cff`, set `repository-code` and `url`.
-- In `CONTRIBUTING.md`, set the link to the contribution page.
-
-On Linux or macOS, the command `grep -rn OWNER .` lists every place that still contains the placeholder.
-
-If you use a custom domain, set `url` to that domain and leave `baseurl` empty.
+`_config.yml` already contains the address of the site and the repository.
+If you move the site, change `url`, `baseurl`, `repository`, and the GitHub link in the footer.
+Also change the links in `.github/ISSUE_TEMPLATE/config.yml`, `CONTRIBUTING.md`, and `CITATION.cff`.
 
 ### 2. Create the repository on GitHub
 
@@ -41,14 +35,13 @@ If you use a custom domain, set `url` to that domain and leave `baseurl` empty.
 ### 3. Push the files
 
 Open a terminal in the unzipped folder and run the following commands.
-Replace `OWNER` with your GitHub user name or organization.
 
 ```bash
 git init
 git add .
 git commit -m "Initial release of the CPS engineering glossary (v1.0.0)"
 git branch -M main
-git remote add origin https://github.com/OWNER/cps-glossary.git
+git remote add origin https://github.com/coemgen1992/cps-glossary.git
 git push -u origin main
 ```
 
@@ -57,7 +50,7 @@ git push -u origin main
 1. On GitHub, open the repository and go to **Settings**, then **Pages**.
 2. Under **Build and deployment**, set **Source** to **Deploy from a branch**.
 3. Choose the branch `main` and the folder `/ (root)`, and click **Save**.
-4. After one or two minutes, the site is available at `https://OWNER.github.io/cps-glossary/`. The **Actions** tab shows the progress of the build.
+4. After one or two minutes, the site is available at <https://www.kevin-feichtinger.at/cps-glossary/>. The **Actions** tab shows the progress of the build.
 
 The site uses `remote_theme`, which GitHub Pages supports without further setup.
 
